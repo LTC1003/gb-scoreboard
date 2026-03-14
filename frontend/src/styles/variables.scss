@@ -1,0 +1,102 @@
+// ========================================
+// 掼蛋积分器 - 设计系统变量
+// ========================================
+
+// 主题色
+$color-primary: #4A90D9;
+$color-primary-light: #6BA8E8;
+$color-primary-dark: #3A7BC8;
+$color-secondary: #667eea;
+$color-accent: #f5576c;
+
+// 队伍颜色
+$color-red-team: #E74C3C;
+$color-red-team-light: #FADBD8;
+$color-red-team-bg: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+$color-blue-team: #4A90D9;
+$color-blue-team-light: #D4E6F1;
+$color-blue-team-bg: linear-gradient(135deg, #4A90D9 0%, #2E86AB 100%);
+
+// 功能色
+$color-success: #27AE60;
+$color-warning: #F39C12;
+$color-danger: #E74C3C;
+$color-info: #3498DB;
+
+// 中性色
+$color-text-primary: #1A1A2E;
+$color-text-secondary: #4A4A68;
+$color-text-tertiary: #8E8EA0;
+$color-text-placeholder: #B0B0C0;
+$color-text-white: #FFFFFF;
+
+// 背景色
+$color-bg-page: #F5F7FA;
+$color-bg-card: #FFFFFF;
+$color-bg-card-hover: #F8FAFC;
+$color-bg-overlay: rgba(0, 0, 0, 0.5);
+
+// 边框色
+$color-border: #E8ECF0;
+$color-border-light: #F0F4F8;
+$color-border-focus: $color-primary;
+
+// 阴影
+$shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+$shadow-xl: 0 16rpx 48rpx rgba(0, 0, 0, 0.16);
+
+// 渐变
+$gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$gradient-red: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+$gradient-blue: linear-gradient(135deg, #4A90D9 0%, #2E86AB 100%);
+$gradient-gold: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+$gradient-success: linear-gradient(135deg, #27AE60 0%, #1E8449 100%);
+
+// 字体大小
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-md: 32rpx;
+$font-size-lg: 36rpx;
+$font-size-xl: 40rpx;
+$font-size-2xl: 48rpx;
+$font-size-3xl: 56rpx;
+$font-size-4xl: 72rpx;
+
+// 字重
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 间距
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-2xl: 64rpx;
+$spacing-3xl: 96rpx;
+
+// 圆角
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-xl: 32rpx;
+$radius-2xl: 48rpx;
+$radius-full: 9999rpx;
+
+// 动画时长
+$duration-fast: 0.15s;
+$duration-normal: 0.3s;
+$duration-slow: 0.5s;
+
+// 动画曲线
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+// 安全区域
+$safe-area-bottom: env(safe-area-inset-bottom);
