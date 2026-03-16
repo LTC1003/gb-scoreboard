@@ -101,7 +101,7 @@ export const useStatsStore = defineStore('stats', () => {
     return teams.slice(0, 5)
   }
   
-  function getRecentGames(limit: number = 10) {
+  function getRecentGames(limit = 10) {
     const modeTexts: Record<string, string> = {
       'standard4': '标准4人',
       'three': '三人掼蛋',

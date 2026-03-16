@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import Taro from '@tarojs/taro'
 import { storage } from '@/utils/storage'
-import { calculateUpgrade, applyLevelUpgrade, checkGameEnd, calculateTribute } from '@/utils/calculator'
+import { calculateUpgrade, applyLevelUpgrade, checkGameEnd } from '@/utils/calculator'
 
 export interface Player {
   id: number

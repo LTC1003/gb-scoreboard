@@ -1,18 +1,27 @@
 <template>
   <view class="game-container">
     <ScoreBoard 
-      :redLevel="redLevel"
-      :blueLevel="blueLevel"
-      :redPlayers="redPlayers"
-      :bluePlayers="bluePlayers"
+      :red-level="redLevel"
+      :blue-level="blueLevel"
+      :red-players="redPlayers"
+      :blue-players="bluePlayers"
     />
 
-    <view class="players-section" v-if="!playersSet">
+    <view
+      v-if="!playersSet"
+      class="players-section"
+    >
       <view class="section-header">
-        <view class="section-icon">👥</view>
+        <view class="section-icon">
+          👥
+        </view>
         <view class="section-title-group">
-          <text class="section-title">设置玩家</text>
-          <text class="section-subtitle">请输入所有玩家名称</text>
+          <text class="section-title">
+            设置玩家
+          </text>
+          <text class="section-subtitle">
+            请输入所有玩家名称
+          </text>
         </view>
       </view>
       
@@ -28,50 +37,94 @@
       </view>
       
       <view class="confirm-btn-wrapper">
-        <button class="confirm-btn" @tap="confirmPlayers">
-          <text class="btn-icon">🎮</text>
-          <text class="btn-text">开始游戏</text>
+        <button
+          class="confirm-btn"
+          @tap="confirmPlayers"
+        >
+          <text class="btn-icon">
+            🎮
+          </text>
+          <text class="btn-text">
+            开始游戏
+          </text>
         </button>
       </view>
     </view>
 
-    <view class="rounds-section" v-if="playersSet">
+    <view
+      v-if="playersSet"
+      class="rounds-section"
+    >
       <view class="section-header">
         <view class="section-title-group">
-          <text class="section-title">对局记录</text>
-          <view class="round-badge" v-if="rounds.length > 0">
+          <text class="section-title">
+            对局记录
+          </text>
+          <view
+            v-if="rounds.length > 0"
+            class="round-badge"
+          >
             <text>{{ rounds.length }}</text>
           </view>
         </view>
-        <text class="section-subtitle" v-if="rounds.length === 0">记录每一局的精彩对决</text>
+        <text
+          v-if="rounds.length === 0"
+          class="section-subtitle"
+        >
+          记录每一局的精彩对决
+        </text>
       </view>
       
-      <view class="rounds-list" v-if="rounds.length > 0">
+      <view
+        v-if="rounds.length > 0"
+        class="rounds-list"
+      >
         <view 
-          class="round-item" 
           v-for="round in rounds" 
-          :key="round.roundNum"
+          :key="round.roundNum" 
+          class="round-item"
         >
           <RoundRecord :round="round" />
         </view>
       </view>
       
-      <view class="empty-state" v-else>
+      <view
+        v-else
+        class="empty-state"
+      >
         <view class="empty-icon-wrapper">
-          <text class="empty-icon">🎯</text>
+          <text class="empty-icon">
+            🎯
+          </text>
         </view>
-        <text class="empty-title">暂无对局记录</text>
-        <text class="empty-hint">点击下方按钮记录第一局</text>
+        <text class="empty-title">
+          暂无对局记录
+        </text>
+        <text class="empty-hint">
+          点击下方按钮记录第一局
+        </text>
       </view>
     </view>
 
-    <view class="action-area" v-if="playersSet && !gameEnded">
-      <button class="record-btn" @tap="recordRound">
+    <view
+      v-if="playersSet && !gameEnded"
+      class="action-area"
+    >
+      <button
+        class="record-btn"
+        @tap="recordRound"
+      >
         <view class="record-btn-content">
-          <text class="record-icon">✍️</text>
+          <text class="record-icon">
+            ✍️
+          </text>
           <view class="record-text-group">
-            <text class="record-title">记录本局结果</text>
-            <text class="record-subtitle">点击输入本局成绩</text>
+            <text class="record-title">
+              记录本局结果
+            </text>
+            <text class="record-subtitle">
+              点击输入本局成绩
+            </text>
           </view>
         </view>
         <view class="record-arrow">
@@ -80,92 +133,173 @@
       </button>
     </view>
 
-    <view class="game-end-overlay" v-if="gameEnded">
+    <view
+      v-if="gameEnded"
+      class="game-end-overlay"
+    >
       <view class="game-end-card">
-        <view class="confetti">🎉</view>
+        <view class="confetti">
+          🎉
+        </view>
         <view class="winner-section">
           <view class="trophy-wrapper">
-            <text class="trophy">🏆</text>
+            <text class="trophy">
+              🏆
+            </text>
           </view>
-          <text class="winner-label">恭喜</text>
-          <text class="winner-team">{{ winnerTeam }}</text>
-          <text class="winner-label">获得胜利！</text>
+          <text class="winner-label">
+            恭喜
+          </text>
+          <text class="winner-team">
+            {{ winnerTeam }}
+          </text>
+          <text class="winner-label">
+            获得胜利！
+          </text>
         </view>
         
         <view class="final-score-card">
           <view class="score-item red">
-            <text class="score-label">红队</text>
-            <text class="score-value">{{ redLevel }}级</text>
+            <text class="score-label">
+              红队
+            </text>
+            <text class="score-value">
+              {{ redLevel }}级
+            </text>
           </view>
           <view class="score-divider">
             <text>VS</text>
           </view>
           <view class="score-item blue">
-            <text class="score-label">蓝队</text>
-            <text class="score-value">{{ blueLevel }}级</text>
+            <text class="score-label">
+              蓝队
+            </text>
+            <text class="score-value">
+              {{ blueLevel }}级
+            </text>
           </view>
         </view>
         
         <view class="end-actions">
-          <button class="save-btn" @tap="saveAndEnd">
-            <text class="btn-icon">💾</text>
+          <button
+            class="save-btn"
+            @tap="saveAndEnd"
+          >
+            <text class="btn-icon">
+              💾
+            </text>
             <text>保存并结束</text>
           </button>
-          <button class="share-btn" @tap="shareResult">
-            <text class="btn-icon">📤</text>
+          <button
+            class="share-btn"
+            @tap="shareResult"
+          >
+            <text class="btn-icon">
+              📤
+            </text>
             <text>分享战绩</text>
           </button>
         </view>
       </view>
     </view>
 
-    <view class="bottom-actions" v-if="playersSet && !gameEnded">
-      <button class="more-btn" @tap="showGameMenu">
-        <text class="more-icon">⚙️</text>
+    <view
+      v-if="playersSet && !gameEnded"
+      class="bottom-actions"
+    >
+      <button
+        class="more-btn"
+        @tap="showGameMenu"
+      >
+        <text class="more-icon">
+          ⚙️
+        </text>
         <text>更多操作</text>
       </button>
     </view>
 
-    <view class="menu-overlay" :class="{ show: showMenu }" @tap="hideGameMenu">
-      <view class="menu-panel" :class="{ show: showMenu }" @tap.stop>
-        <view class="menu-handle"></view>
+    <view
+      class="menu-overlay"
+      :class="{ show: showMenu }"
+      @tap="hideGameMenu"
+    >
+      <view
+        class="menu-panel"
+        :class="{ show: showMenu }"
+        @tap.stop
+      >
+        <view class="menu-handle" />
         <view class="menu-header">
-          <text class="menu-title">更多操作</text>
+          <text class="menu-title">
+            更多操作
+          </text>
         </view>
         
         <view class="menu-list">
-          <view class="menu-item" @tap="undoLastRound">
+          <view
+            class="menu-item"
+            @tap="undoLastRound"
+          >
             <view class="menu-icon-wrapper undo">
-              <text class="menu-icon">↩️</text>
+              <text class="menu-icon">
+                ↩️
+              </text>
             </view>
             <view class="menu-content">
-              <text class="menu-label">撤销上一局</text>
-              <text class="menu-desc">回退最近一局的记录</text>
+              <text class="menu-label">
+                撤销上一局
+              </text>
+              <text class="menu-desc">
+                回退最近一局的记录
+              </text>
             </view>
           </view>
           
-          <view class="menu-item" @tap="editPlayers">
+          <view
+            class="menu-item"
+            @tap="editPlayers"
+          >
             <view class="menu-icon-wrapper edit">
-              <text class="menu-icon">✏️</text>
+              <text class="menu-icon">
+                ✏️
+              </text>
             </view>
             <view class="menu-content">
-              <text class="menu-label">修改玩家</text>
-              <text class="menu-desc">更改玩家名称</text>
+              <text class="menu-label">
+                修改玩家
+              </text>
+              <text class="menu-desc">
+                更改玩家名称
+              </text>
             </view>
           </view>
           
-          <view class="menu-item danger" @tap="abandonGame">
+          <view
+            class="menu-item danger"
+            @tap="abandonGame"
+          >
             <view class="menu-icon-wrapper danger">
-              <text class="menu-icon">🚫</text>
+              <text class="menu-icon">
+                🚫
+              </text>
             </view>
             <view class="menu-content">
-              <text class="menu-label">放弃本局</text>
-              <text class="menu-desc">结束当前游戏</text>
+              <text class="menu-label">
+                放弃本局
+              </text>
+              <text class="menu-desc">
+                结束当前游戏
+              </text>
             </view>
           </view>
         </view>
         
-        <button class="menu-cancel" @tap="hideGameMenu">取消</button>
+        <button
+          class="menu-cancel"
+          @tap="hideGameMenu"
+        >
+          取消
+        </button>
       </view>
     </view>
   </view>
@@ -175,7 +309,6 @@
 import { ref, computed, onMounted } from 'vue'
 import Taro, { useRouter } from '@tarojs/taro'
 import { useGameStore } from '@/stores/game'
-import { storage } from '@/utils/storage'
 import ScoreBoard from '@/components/ScoreBoard.vue'
 import PlayerCard from '@/components/PlayerCard.vue'
 import RoundRecord from '@/components/RoundRecord.vue'

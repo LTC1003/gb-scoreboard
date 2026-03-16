@@ -2,56 +2,97 @@
   <view class="record-container">
     <view class="instruction-banner">
       <view class="banner-content">
-        <view class="banner-icon">🎯</view>
+        <view class="banner-icon">
+          🎯
+        </view>
         <view class="banner-text">
-          <text class="banner-title">请按名次顺序选择玩家</text>
-          <text class="banner-hint">头游 → 二游 → 三游 → 四游</text>
+          <text class="banner-title">
+            请按名次顺序选择玩家
+          </text>
+          <text class="banner-hint">
+            头游 → 二游 → 三游 → 四游
+          </text>
         </view>
       </view>
-      <view class="banner-decoration"></view>
+      <view class="banner-decoration" />
     </view>
 
     <view class="rankings-section">
       <view class="section-label">
-        <text class="label-text">排名顺序</text>
-        <text class="label-count">{{ filledCount }}/{{ rankings.length }}</text>
+        <text class="label-text">
+          排名顺序
+        </text>
+        <text class="label-count">
+          {{ filledCount }}/{{ rankings.length }}
+        </text>
       </view>
       
       <view class="rankings-list">
         <view 
+          v-for="slot in rankings" 
+          :key="slot.position"
           class="rank-card" 
           :class="{ filled: slot.player }"
-          v-for="(slot, index) in rankings" 
-          :key="slot.position"
         >
           <view class="rank-header">
-            <view class="rank-badge" :class="`rank-${slot.position}`">
-              <text class="badge-num">{{ slot.position }}</text>
+            <view
+              class="rank-badge"
+              :class="`rank-${slot.position}`"
+            >
+              <text class="badge-num">
+                {{ slot.position }}
+              </text>
             </view>
             <view class="rank-info">
-              <text class="rank-label">{{ slot.label }}</text>
-              <text class="rank-icon">{{ slot.icon }}</text>
+              <text class="rank-label">
+                {{ slot.label }}
+              </text>
+              <text class="rank-icon">
+                {{ slot.icon }}
+              </text>
             </view>
           </view>
           
-          <view class="rank-player" v-if="slot.player">
-            <view class="player-badge" :class="slot.player.team">
-              <text class="player-initial">{{ slot.player.name.charAt(0) }}</text>
+          <view
+            v-if="slot.player"
+            class="rank-player"
+          >
+            <view
+              class="player-badge"
+              :class="slot.player.team"
+            >
+              <text class="player-initial">
+                {{ slot.player.name.charAt(0) }}
+              </text>
             </view>
             <view class="player-details">
-              <text class="player-name">{{ slot.player.name }}</text>
-              <text class="player-team">{{ slot.player.team === 'red' ? '红队' : '蓝队' }}</text>
+              <text class="player-name">
+                {{ slot.player.name }}
+              </text>
+              <text class="player-team">
+                {{ slot.player.team === 'red' ? '红队' : '蓝队' }}
+              </text>
             </view>
-            <view class="remove-btn" @tap="removePlayer(slot.position)">
+            <view
+              class="remove-btn"
+              @tap="removePlayer(slot.position)"
+            >
               <text>✕</text>
             </view>
           </view>
           
-          <view class="rank-empty" v-else>
+          <view
+            v-else
+            class="rank-empty"
+          >
             <view class="empty-icon-wrapper">
-              <text class="empty-icon">👆</text>
+              <text class="empty-icon">
+                👆
+              </text>
             </view>
-            <text class="empty-text">点击下方玩家选择</text>
+            <text class="empty-text">
+              点击下方玩家选择
+            </text>
           </view>
         </view>
       </view>
@@ -59,42 +100,68 @@
 
     <view class="players-section">
       <view class="section-label">
-        <text class="label-text">选择玩家</text>
-        <text class="label-hint">按完成顺序点击</text>
+        <text class="label-text">
+          选择玩家
+        </text>
+        <text class="label-hint">
+          按完成顺序点击
+        </text>
       </view>
       
       <view class="players-grid">
         <view 
-          class="player-card" 
-          :class="[player.team, { selected: player.selected, disabled: player.selected }]"
           v-for="player in players" 
           :key="player.id"
+          class="player-card" 
+          :class="[player.team, { selected: player.selected, disabled: player.selected }]"
           @tap="selectPlayer(player.id)"
         >
-          <view class="player-avatar" :class="player.team">
-            <text class="avatar-text">{{ player.name.charAt(0) }}</text>
+          <view
+            class="player-avatar"
+            :class="player.team"
+          >
+            <text class="avatar-text">
+              {{ player.name.charAt(0) }}
+            </text>
           </view>
           <view class="player-info">
-            <text class="player-name">{{ player.name }}</text>
-            <view class="team-tag" :class="player.team">
+            <text class="player-name">
+              {{ player.name }}
+            </text>
+            <view
+              class="team-tag"
+              :class="player.team"
+            >
               <text>{{ player.team === 'red' ? '红队' : '蓝队' }}</text>
             </view>
           </view>
-          <view class="check-mark" v-if="player.selected">
+          <view
+            v-if="player.selected"
+            class="check-mark"
+          >
             <text>✓</text>
           </view>
         </view>
       </view>
     </view>
 
-    <view class="preview-section" v-if="showPreview">
+    <view
+      v-if="showPreview"
+      class="preview-section"
+    >
       <view class="preview-header">
-        <view class="preview-icon">📊</view>
-        <text class="preview-title">升级预览</text>
+        <view class="preview-icon">
+          📊
+        </view>
+        <text class="preview-title">
+          升级预览
+        </text>
       </view>
       
       <view class="result-type-card">
-        <text class="result-label">结果类型</text>
+        <text class="result-label">
+          结果类型
+        </text>
         <view class="result-badge">
           <text>{{ resultTypeText }}</text>
         </view>
@@ -103,23 +170,42 @@
       <view class="preview-scores">
         <view class="score-card red">
           <view class="score-header">
-            <view class="team-dot red"></view>
-            <text class="team-name">红队</text>
+            <view class="team-dot red" />
+            <text class="team-name">
+              红队
+            </text>
           </view>
           <view class="score-body">
             <view class="level-display">
-              <text class="level-num">{{ currentRedLevel }}</text>
-              <text class="level-unit">级</text>
+              <text class="level-num">
+                {{ currentRedLevel }}
+              </text>
+              <text class="level-unit">
+                级
+              </text>
             </view>
-            <view class="level-arrow" v-if="redUpgrade > 0">
+            <view
+              v-if="redUpgrade > 0"
+              class="level-arrow"
+            >
               <text>→</text>
             </view>
-            <view class="level-display new" v-if="redUpgrade > 0">
-              <text class="level-num">{{ newRedLevel }}</text>
-              <text class="level-unit">级</text>
+            <view
+              v-if="redUpgrade > 0"
+              class="level-display new"
+            >
+              <text class="level-num">
+                {{ newRedLevel }}
+              </text>
+              <text class="level-unit">
+                级
+              </text>
             </view>
           </view>
-          <view class="upgrade-badge" :class="{ positive: redUpgrade > 0 }">
+          <view
+            class="upgrade-badge"
+            :class="{ positive: redUpgrade > 0 }"
+          >
             <text>{{ redUpgrade > 0 ? `+${redUpgrade}级` : '不变' }}</text>
           </view>
         </view>
@@ -130,45 +216,82 @@
         
         <view class="score-card blue">
           <view class="score-header">
-            <view class="team-dot blue"></view>
-            <text class="team-name">蓝队</text>
+            <view class="team-dot blue" />
+            <text class="team-name">
+              蓝队
+            </text>
           </view>
           <view class="score-body">
             <view class="level-display">
-              <text class="level-num">{{ currentBlueLevel }}</text>
-              <text class="level-unit">级</text>
+              <text class="level-num">
+                {{ currentBlueLevel }}
+              </text>
+              <text class="level-unit">
+                级
+              </text>
             </view>
-            <view class="level-arrow" v-if="blueUpgrade > 0">
+            <view
+              v-if="blueUpgrade > 0"
+              class="level-arrow"
+            >
               <text>→</text>
             </view>
-            <view class="level-display new" v-if="blueUpgrade > 0">
-              <text class="level-num">{{ newBlueLevel }}</text>
-              <text class="level-unit">级</text>
+            <view
+              v-if="blueUpgrade > 0"
+              class="level-display new"
+            >
+              <text class="level-num">
+                {{ newBlueLevel }}
+              </text>
+              <text class="level-unit">
+                级
+              </text>
             </view>
           </view>
-          <view class="upgrade-badge" :class="{ positive: blueUpgrade > 0 }">
+          <view
+            class="upgrade-badge"
+            :class="{ positive: blueUpgrade > 0 }"
+          >
             <text>{{ blueUpgrade > 0 ? `+${blueUpgrade}级` : '不变' }}</text>
           </view>
         </view>
       </view>
       
-      <view class="tribute-section" v-if="tributeInfo.length > 0">
+      <view
+        v-if="tributeInfo.length > 0"
+        class="tribute-section"
+      >
         <view class="tribute-header">
-          <text class="tribute-icon">🎁</text>
-          <text class="tribute-title">进贡提醒</text>
+          <text class="tribute-icon">
+            🎁
+          </text>
+          <text class="tribute-title">
+            进贡提醒
+          </text>
         </view>
         <view class="tribute-list">
-          <view class="tribute-item" v-for="(tribute, index) in tributeInfo" :key="index">
+          <view
+            v-for="(tribute, index) in tributeInfo"
+            :key="index"
+            class="tribute-item"
+          >
             <view class="tribute-from">
-              <text class="tribute-name">{{ tribute.from.name }}</text>
+              <text class="tribute-name">
+                {{ tribute.from.name }}
+              </text>
             </view>
             <view class="tribute-arrow">
               <text>→</text>
             </view>
             <view class="tribute-to">
-              <text class="tribute-name">{{ tribute.to.name }}</text>
+              <text class="tribute-name">
+                {{ tribute.to.name }}
+              </text>
             </view>
-            <view class="tribute-type" :class="tribute.type">
+            <view
+              class="tribute-type"
+              :class="tribute.type"
+            >
               <text>{{ tribute.type === 'main' ? '主贡' : '副贡' }}</text>
             </view>
           </view>
@@ -177,13 +300,29 @@
     </view>
 
     <view class="action-area">
-      <button class="confirm-btn" :class="{ active: canConfirm }" :disabled="!canConfirm" @tap="confirmResult">
-        <text class="btn-icon">✅</text>
-        <text class="btn-text">确认结果</text>
+      <button
+        class="confirm-btn"
+        :class="{ active: canConfirm }"
+        :disabled="!canConfirm"
+        @tap="confirmResult"
+      >
+        <text class="btn-icon">
+          ✅
+        </text>
+        <text class="btn-text">
+          确认结果
+        </text>
       </button>
-      <button class="back-btn" @tap="goBack">
-        <text class="btn-icon">←</text>
-        <text class="btn-text">返回</text>
+      <button
+        class="back-btn"
+        @tap="goBack"
+      >
+        <text class="btn-icon">
+          ←
+        </text>
+        <text class="btn-text">
+          返回
+        </text>
       </button>
     </view>
   </view>
@@ -323,7 +462,7 @@ function checkAndCalculate() {
     return
   }
   
-  const playerIds = rankings.value.map(r => r.player!.id)
+  const playerIds = rankings.value.map(r => r.player?.id).filter((id): id is number => id !== undefined)
   const originalPlayers = gameStore.currentGame?.players || []
   const result = calculateUpgrade(originalPlayers, playerIds)
   
@@ -341,7 +480,7 @@ function checkAndCalculate() {
 function confirmResult() {
   if (!canConfirm.value) return
   
-  const playerIds = rankings.value.map(r => r.player!.id)
+  const playerIds = rankings.value.map(r => r.player?.id).filter((id): id is number => id !== undefined)
   
   gameStore.recordRound(playerIds, tributeInfo.value)
   

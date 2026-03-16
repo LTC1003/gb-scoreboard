@@ -1,8 +1,18 @@
 <template>
-  <view class="player-card" :class="teamClass">
+  <view
+    class="player-card"
+    :class="teamClass"
+  >
     <view class="player-label">
-      <text class="team-badge" :class="player.team">{{ player.team === 'red' ? '红' : '蓝' }}</text>
-      <text class="player-id">玩家{{ player.id }}</text>
+      <text
+        class="team-badge"
+        :class="player.team"
+      >
+        {{ player.team === 'red' ? '红' : '蓝' }}
+      </text>
+      <text class="player-id">
+        玩家{{ player.id }}
+      </text>
     </view>
     <input
       v-if="editable"
@@ -10,8 +20,11 @@
       :placeholder="placeholder"
       :value="player.name"
       @input="onInput"
-    />
-    <view v-else class="player-name">
+    >
+    <view
+      v-else
+      class="player-name"
+    >
       <text>{{ player.name || `玩家${player.id}` }}</text>
     </view>
   </view>

@@ -1,15 +1,31 @@
 <template>
   <view class="round-record">
     <view class="round-header">
-      <text class="round-num">第{{ round.roundNum }}局</text>
-      <text class="round-result" :class="round.winningTeam">{{ round.resultText }}</text>
+      <text class="round-num">
+        第{{ round.roundNum }}局
+      </text>
+      <text
+        class="round-result"
+        :class="round.winningTeam"
+      >
+        {{ round.resultText }}
+      </text>
     </view>
     <view class="round-detail">
-      <text class="detail-text">名次: {{ round.rankingText }}</text>
-      <text class="detail-text">升级: 红+{{ round.redUpgrade }} 蓝+{{ round.blueUpgrade }}</text>
+      <text class="detail-text">
+        名次: {{ round.rankingText }}
+      </text>
+      <text class="detail-text">
+        升级: 红+{{ round.redUpgrade }} 蓝+{{ round.blueUpgrade }}
+      </text>
     </view>
-    <view v-if="round.tribute" class="round-tribute">
-      <text class="tribute-text">进贡: {{ formatTribute(round.tribute) }}</text>
+    <view
+      v-if="round.tribute"
+      class="round-tribute"
+    >
+      <text class="tribute-text">
+        进贡: {{ formatTribute(round.tribute) }}
+      </text>
     </view>
   </view>
 </template>

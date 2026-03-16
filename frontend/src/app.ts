@@ -5,7 +5,7 @@ import '@nutui/nutui-taro/dist/style.css'
 import './app.scss'
 
 const App = createApp({
-  onShow(options) {
+  onShow(options: any) {
     console.log('App onShow:', options)
   },
   onLaunch() {

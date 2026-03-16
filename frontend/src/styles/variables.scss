@@ -100,3 +100,14 @@ $ease-in: cubic-bezier(0.4, 0, 1, 1);
 
 // 安全区域
 $safe-area-bottom: env(safe-area-inset-bottom);
+
+// NutUI 主题变量覆盖
+$nutui-brand-color: $color-primary;
+$nutui-brand-color-end: $color-primary-light;
+$nutui-button-border-radius: $radius-lg;
+$nutui-button-primary-background-color: $color-primary;
+$nutui-button-primary-background-color-end: $color-primary-light;
+$nutui-cell-background-color: $color-bg-card;
+$nutui-cell-border-radius: $radius-lg;
+$nutui-tag-primary-background-color: rgba($color-primary, 0.15);
+$nutui-tag-primary-color: $color-primary;

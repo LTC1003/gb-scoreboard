@@ -2,39 +2,68 @@
   <view class="stats-container">
     <view class="overview-section">
       <view class="overview-header">
-        <view class="header-icon">📊</view>
-        <text class="header-title">总体统计</text>
+        <view class="header-icon">
+          📊
+        </view>
+        <text class="header-title">
+          总体统计
+        </text>
       </view>
       <view class="stats-grid">
         <view class="stat-card">
           <view class="stat-icon-wrapper games">
-            <text class="stat-icon">🎮</text>
+            <text class="stat-icon">
+              🎮
+            </text>
           </view>
-          <text class="stat-value">{{ totalGames }}</text>
-          <text class="stat-label">总场次</text>
+          <text class="stat-value">
+            {{ totalGames }}
+          </text>
+          <text class="stat-label">
+            总场次
+          </text>
         </view>
         <view class="stat-card">
           <view class="stat-icon-wrapper rounds">
-            <text class="stat-icon">🎯</text>
+            <text class="stat-icon">
+              🎯
+            </text>
           </view>
-          <text class="stat-value">{{ totalRounds }}</text>
-          <text class="stat-label">总局数</text>
+          <text class="stat-value">
+            {{ totalRounds }}
+          </text>
+          <text class="stat-label">
+            总局数
+          </text>
         </view>
         <view class="stat-card">
           <view class="stat-icon-wrapper players">
-            <text class="stat-icon">👥</text>
+            <text class="stat-icon">
+              👥
+            </text>
           </view>
-          <text class="stat-value">{{ totalPlayers }}</text>
-          <text class="stat-label">玩家数</text>
+          <text class="stat-value">
+            {{ totalPlayers }}
+          </text>
+          <text class="stat-label">
+            玩家数
+          </text>
         </view>
       </view>
     </view>
 
-    <view class="ranking-section" v-if="playerRankings.length > 0">
+    <view
+      v-if="playerRankings.length > 0"
+      class="ranking-section"
+    >
       <view class="section-header">
         <view class="section-title-group">
-          <text class="section-icon">🏆</text>
-          <text class="section-title">玩家排行榜</text>
+          <text class="section-icon">
+            🏆
+          </text>
+          <text class="section-title">
+            玩家排行榜
+          </text>
         </view>
       </view>
       
@@ -44,79 +73,141 @@
           :class="{ active: rankType === 'winRate' }"
           @tap="setRankType('winRate')"
         >
-          <text class="tab-icon">📈</text>
-          <text class="tab-text">胜率榜</text>
+          <text class="tab-icon">
+            📈
+          </text>
+          <text class="tab-text">
+            胜率榜
+          </text>
         </view>
         <view 
           class="tab-item" 
           :class="{ active: rankType === 'wins' }"
           @tap="setRankType('wins')"
         >
-          <text class="tab-icon">🏅</text>
-          <text class="tab-text">胜场榜</text>
+          <text class="tab-icon">
+            🏅
+          </text>
+          <text class="tab-text">
+            胜场榜
+          </text>
         </view>
         <view 
           class="tab-item" 
           :class="{ active: rankType === 'streak' }"
           @tap="setRankType('streak')"
         >
-          <text class="tab-icon">🔥</text>
-          <text class="tab-text">连胜榜</text>
+          <text class="tab-icon">
+            🔥
+          </text>
+          <text class="tab-text">
+            连胜榜
+          </text>
         </view>
       </view>
       
       <view class="ranking-list">
         <view 
-          class="ranking-item" 
           v-for="(item, index) in playerRankings" 
-          :key="item.name"
+          :key="item.name" 
+          class="ranking-item"
         >
-          <view class="rank-badge" :class="{ top: index < 3, gold: index === 0, silver: index === 1, bronze: index === 2 }">
-            <text v-if="index < 3" class="rank-medal">{{ index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉' }}</text>
-            <text v-else class="rank-num">{{ index + 1 }}</text>
+          <view
+            class="rank-badge"
+            :class="{ top: index < 3, gold: index === 0, silver: index === 1, bronze: index === 2 }"
+          >
+            <text
+              v-if="index < 3"
+              class="rank-medal"
+            >
+              {{ index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉' }}
+            </text>
+            <text
+              v-else
+              class="rank-num"
+            >
+              {{ index + 1 }}
+            </text>
           </view>
           <view class="player-info">
-            <view class="player-avatar" :style="{ background: getAvatarColor(index) }">
-              <text class="avatar-text">{{ item.name.charAt(0) }}</text>
+            <view
+              class="player-avatar"
+              :style="{ background: getAvatarColor(index) }"
+            >
+              <text class="avatar-text">
+                {{ item.name.charAt(0) }}
+              </text>
             </view>
             <view class="player-details">
-              <text class="player-name">{{ item.name }}</text>
-              <text class="player-games">{{ item.totalGames }}场</text>
+              <text class="player-name">
+                {{ item.name }}
+              </text>
+              <text class="player-games">
+                {{ item.totalGames }}场
+              </text>
             </view>
           </view>
           <view class="rank-value">
-            <text class="value-num">{{ item.displayValue }}</text>
-            <text class="value-label">{{ item.displayLabel }}</text>
+            <text class="value-num">
+              {{ item.displayValue }}
+            </text>
+            <text class="value-label">
+              {{ item.displayLabel }}
+            </text>
           </view>
         </view>
       </view>
     </view>
 
-    <view class="teams-section" v-if="bestTeams.length > 0">
+    <view
+      v-if="bestTeams.length > 0"
+      class="teams-section"
+    >
       <view class="section-header">
         <view class="section-title-group">
-          <text class="section-icon">🤝</text>
-          <text class="section-title">最佳搭档</text>
+          <text class="section-icon">
+            🤝
+          </text>
+          <text class="section-title">
+            最佳搭档
+          </text>
         </view>
       </view>
       
       <view class="teams-list">
-        <view class="team-item" v-for="(item, index) in bestTeams" :key="item.id">
-          <view class="team-rank" :class="{ top: index < 3 }">
+        <view
+          v-for="(item, index) in bestTeams"
+          :key="item.id"
+          class="team-item"
+        >
+          <view
+            class="team-rank"
+            :class="{ top: index < 3 }"
+          >
             <text>{{ index + 1 }}</text>
           </view>
           <view class="team-content">
             <view class="team-players">
-              <text class="players-text">{{ item.players }}</text>
+              <text class="players-text">
+                {{ item.players }}
+              </text>
             </view>
             <view class="team-stats">
               <view class="stat-badge wins">
-                <text class="badge-icon">✓</text>
-                <text class="badge-value">{{ item.wins }}胜</text>
+                <text class="badge-icon">
+                  ✓
+                </text>
+                <text class="badge-value">
+                  {{ item.wins }}胜
+                </text>
               </view>
               <view class="stat-badge rate">
-                <text class="badge-icon">📊</text>
-                <text class="badge-value">{{ item.winRate }}%</text>
+                <text class="badge-icon">
+                  📊
+                </text>
+                <text class="badge-value">
+                  {{ item.winRate }}%
+                </text>
               </view>
             </view>
           </view>
@@ -124,43 +215,72 @@
       </view>
     </view>
 
-    <view class="recent-section" v-if="recentGames.length > 0">
+    <view
+      v-if="recentGames.length > 0"
+      class="recent-section"
+    >
       <view class="section-header">
         <view class="section-title-group">
-          <text class="section-icon">📋</text>
-          <text class="section-title">最近战绩</text>
+          <text class="section-icon">
+            📋
+          </text>
+          <text class="section-title">
+            最近战绩
+          </text>
         </view>
       </view>
       
       <view class="recent-list">
-        <view class="recent-item" v-for="game in recentGames" :key="game.gameId">
-          <view class="result-badge" :class="game.isWin ? 'win' : 'lose'">
+        <view
+          v-for="game in recentGames"
+          :key="game.gameId"
+          class="recent-item"
+        >
+          <view
+            class="result-badge"
+            :class="game.isWin ? 'win' : 'lose'"
+          >
             <text>{{ game.isWin ? '胜' : '负' }}</text>
           </view>
           <view class="recent-content">
             <view class="recent-header">
-              <text class="recent-mode">{{ game.modeText }}</text>
-              <text class="recent-time">{{ game.timeText }}</text>
+              <text class="recent-mode">
+                {{ game.modeText }}
+              </text>
+              <text class="recent-time">
+                {{ game.timeText }}
+              </text>
             </view>
-            <text class="recent-score">{{ game.scoreText }}</text>
+            <text class="recent-score">
+              {{ game.scoreText }}
+            </text>
           </view>
         </view>
       </view>
     </view>
 
-    <view class="empty-state" v-if="totalGames === 0">
+    <view
+      v-if="totalGames === 0"
+      class="empty-state"
+    >
       <view class="empty-illustration">
         <view class="empty-icon-wrapper">
-          <text class="empty-icon">📊</text>
+          <text class="empty-icon">
+            📊
+          </text>
         </view>
         <view class="empty-chart">
-          <view class="chart-bar"></view>
-          <view class="chart-bar"></view>
-          <view class="chart-bar"></view>
+          <view class="chart-bar" />
+          <view class="chart-bar" />
+          <view class="chart-bar" />
         </view>
       </view>
-      <text class="empty-title">暂无统计数据</text>
-      <text class="empty-subtitle">完成游戏后会自动统计</text>
+      <text class="empty-title">
+        暂无统计数据
+      </text>
+      <text class="empty-subtitle">
+        完成游戏后会自动统计
+      </text>
     </view>
   </view>
 </template>
@@ -176,7 +296,29 @@ const rankType = ref<'winRate' | 'wins' | 'streak'>('winRate')
 const totalGames = computed(() => statsStore.totalGames)
 const totalRounds = computed(() => statsStore.totalRounds)
 const totalPlayers = computed(() => statsStore.totalPlayers)
-const playerRankings = computed(() => statsStore.getPlayerRankings(rankType.value))
+const playerRankings = computed(() => {
+  const rankings = statsStore.getPlayerRankings(rankType.value)
+  
+  if (rankType.value === 'winRate') {
+    return rankings.map(item => ({
+      ...item,
+      displayValue: `${item.winRate}%`,
+      displayLabel: '胜率'
+    }))
+  } else if (rankType.value === 'wins') {
+    return rankings.map(item => ({
+      ...item,
+      displayValue: `${item.wins}`,
+      displayLabel: '胜场'
+    }))
+  } else {
+    return rankings.map(item => ({
+      ...item,
+      displayValue: `${item.maxWinStreak}`,
+      displayLabel: '连胜'
+    }))
+  }
+})
 const bestTeams = computed(() => statsStore.getBestTeams())
 const recentGames = computed(() => statsStore.getRecentGames())
 

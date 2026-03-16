@@ -1,69 +1,109 @@
 <template>
   <view class="history-container">
-    <view class="filter-section" v-if="history.length > 0">
-      <scroll-view scroll-x class="filter-scroll">
+    <view
+      v-if="history.length > 0"
+      class="filter-section"
+    >
+      <scroll-view
+        scroll-x
+        class="filter-scroll"
+      >
         <view class="filter-list">
           <view 
             class="filter-chip" 
             :class="{ active: filterMode === 'all' }"
             @tap="setFilter('all')"
           >
-            <text class="chip-icon">🎮</text>
-            <text class="chip-text">全部</text>
+            <text class="chip-icon">
+              🎮
+            </text>
+            <text class="chip-text">
+              全部
+            </text>
           </view>
           <view 
             class="filter-chip" 
             :class="{ active: filterMode === 'standard4' }"
             @tap="setFilter('standard4')"
           >
-            <text class="chip-icon">👥</text>
-            <text class="chip-text">标准4人</text>
+            <text class="chip-icon">
+              👥
+            </text>
+            <text class="chip-text">
+              标准4人
+            </text>
           </view>
           <view 
             class="filter-chip" 
             :class="{ active: filterMode === 'three' }"
             @tap="setFilter('three')"
           >
-            <text class="chip-icon">👤</text>
-            <text class="chip-text">三人</text>
+            <text class="chip-icon">
+              👤
+            </text>
+            <text class="chip-text">
+              三人
+            </text>
           </view>
           <view 
             class="filter-chip" 
             :class="{ active: filterMode === 'six' }"
             @tap="setFilter('six')"
           >
-            <text class="chip-icon">👥👥</text>
-            <text class="chip-text">六人</text>
+            <text class="chip-icon">
+              👥👥
+            </text>
+            <text class="chip-text">
+              六人
+            </text>
           </view>
         </view>
       </scroll-view>
     </view>
 
-    <view class="history-list" v-if="filteredHistory.length > 0">
+    <view
+      v-if="filteredHistory.length > 0"
+      class="history-list"
+    >
       <view 
-        class="game-card" 
-        v-for="(game, index) in filteredHistory" 
-        :key="game.gameId"
+        v-for="game in filteredHistory" 
+        :key="game.gameId" 
+        class="game-card"
         @tap="viewGameDetail(game)"
       >
         <view class="card-header">
-          <view class="mode-badge" :class="game.mode">
-            <text class="mode-icon">{{ game.mode === 'standard4' ? '👥' : game.mode === 'three' ? '👤' : '👥👥' }}</text>
-            <text class="mode-text">{{ game.modeText }}</text>
+          <view
+            class="mode-badge"
+            :class="game.mode"
+          >
+            <text class="mode-icon">
+              {{ game.mode === 'standard4' ? '👥' : game.mode === 'three' ? '👤' : '👥👥' }}
+            </text>
+            <text class="mode-text">
+              {{ game.modeText }}
+            </text>
           </view>
           <view class="time-badge">
-            <text class="time-icon">🕐</text>
-            <text class="time-text">{{ game.timeText }}</text>
+            <text class="time-icon">
+              🕐
+            </text>
+            <text class="time-text">
+              {{ game.timeText }}
+            </text>
           </view>
         </view>
         
         <view class="card-body">
           <view class="team-block red">
             <view class="team-header">
-              <view class="team-dot red"></view>
-              <text class="team-label">红队</text>
+              <view class="team-dot red" />
+              <text class="team-label">
+                红队
+              </text>
             </view>
-            <view class="team-players">{{ game.redPlayers }}</view>
+            <view class="team-players">
+              {{ game.redPlayers }}
+            </view>
           </view>
           
           <view class="vs-block">
@@ -74,115 +114,204 @@
           
           <view class="team-block blue">
             <view class="team-header">
-              <view class="team-dot blue"></view>
-              <text class="team-label">蓝队</text>
+              <view class="team-dot blue" />
+              <text class="team-label">
+                蓝队
+              </text>
             </view>
-            <view class="team-players">{{ game.bluePlayers }}</view>
+            <view class="team-players">
+              {{ game.bluePlayers }}
+            </view>
           </view>
         </view>
         
         <view class="card-footer">
           <view class="score-display">
-            <text class="score red">{{ game.redLevel }}</text>
-            <text class="score-colon">:</text>
-            <text class="score blue">{{ game.blueLevel }}</text>
+            <text class="score red">
+              {{ game.redLevel }}
+            </text>
+            <text class="score-colon">
+              :
+            </text>
+            <text class="score blue">
+              {{ game.blueLevel }}
+            </text>
           </view>
-          <view class="winner-badge" :class="game.winner">
-            <text class="winner-icon">🏆</text>
-            <text class="winner-text">{{ game.winnerText }}</text>
+          <view
+            class="winner-badge"
+            :class="game.winner"
+          >
+            <text class="winner-icon">
+              🏆
+            </text>
+            <text class="winner-text">
+              {{ game.winnerText }}
+            </text>
           </view>
         </view>
         
         <view class="card-stats">
           <view class="stat-item">
-            <text class="stat-icon">📊</text>
-            <text class="stat-value">{{ game.roundCount }}局</text>
+            <text class="stat-icon">
+              📊
+            </text>
+            <text class="stat-value">
+              {{ game.roundCount }}局
+            </text>
           </view>
           <view class="stat-item">
-            <text class="stat-icon">⏱️</text>
-            <text class="stat-value">{{ game.duration }}</text>
+            <text class="stat-icon">
+              ⏱️
+            </text>
+            <text class="stat-value">
+              {{ game.duration }}
+            </text>
           </view>
         </view>
       </view>
     </view>
 
-    <view class="empty-state" v-else>
+    <view
+      v-else
+      class="empty-state"
+    >
       <view class="empty-illustration">
         <view class="empty-icon-wrapper">
-          <text class="empty-icon">📋</text>
+          <text class="empty-icon">
+            📋
+          </text>
         </view>
         <view class="empty-dots">
-          <view class="dot"></view>
-          <view class="dot"></view>
-          <view class="dot"></view>
+          <view class="dot" />
+          <view class="dot" />
+          <view class="dot" />
         </view>
       </view>
-      <text class="empty-title">暂无历史记录</text>
-      <text class="empty-subtitle">开始一局新游戏，记录精彩对决</text>
-      <button class="start-btn" @tap="goToIndex">
-        <text class="btn-icon">🎮</text>
-        <text class="btn-text">开始游戏</text>
+      <text class="empty-title">
+        暂无历史记录
+      </text>
+      <text class="empty-subtitle">
+        开始一局新游戏，记录精彩对决
+      </text>
+      <button
+        class="start-btn"
+        @tap="goToIndex"
+      >
+        <text class="btn-icon">
+          🎮
+        </text>
+        <text class="btn-text">
+          开始游戏
+        </text>
       </button>
     </view>
 
-    <view class="detail-overlay" :class="{ show: showDetail }" @tap="hideDetail">
-      <view class="detail-panel" :class="{ show: showDetail }" @tap.stop>
-        <view class="panel-handle"></view>
+    <view
+      class="detail-overlay"
+      :class="{ show: showDetail }"
+      @tap="hideDetail"
+    >
+      <view
+        class="detail-panel"
+        :class="{ show: showDetail }"
+        @tap.stop
+      >
+        <view class="panel-handle" />
         <view class="panel-header">
-          <text class="panel-title">游戏详情</text>
-          <view class="close-btn" @tap="hideDetail">
+          <text class="panel-title">
+            游戏详情
+          </text>
+          <view
+            class="close-btn"
+            @tap="hideDetail"
+          >
             <text>✕</text>
           </view>
         </view>
         
-        <scroll-view scroll-y class="panel-content">
+        <scroll-view
+          scroll-y
+          class="panel-content"
+        >
           <view class="detail-section">
             <view class="section-header">
-              <view class="section-icon">📋</view>
-              <text class="section-title">基本信息</text>
+              <view class="section-icon">
+                📋
+              </view>
+              <text class="section-title">
+                基本信息
+              </text>
             </view>
             <view class="info-list">
               <view class="info-item">
-                <text class="info-label">游戏模式</text>
+                <text class="info-label">
+                  游戏模式
+                </text>
                 <view class="info-value-wrapper">
-                  <text class="info-value">{{ selectedGame?.modeText }}</text>
+                  <text class="info-value">
+                    {{ selectedGame?.modeText }}
+                  </text>
                 </view>
               </view>
               <view class="info-item">
-                <text class="info-label">开始时间</text>
-                <text class="info-value">{{ selectedGame?.startTimeText }}</text>
+                <text class="info-label">
+                  开始时间
+                </text>
+                <text class="info-value">
+                  {{ selectedGame?.startTimeText }}
+                </text>
               </view>
               <view class="info-item">
-                <text class="info-label">游戏时长</text>
-                <text class="info-value highlight">{{ selectedGame?.duration }}</text>
+                <text class="info-label">
+                  游戏时长
+                </text>
+                <text class="info-value highlight">
+                  {{ selectedGame?.duration }}
+                </text>
               </view>
             </view>
           </view>
           
           <view class="detail-section">
             <view class="section-header">
-              <view class="section-icon">👥</view>
-              <text class="section-title">玩家阵容</text>
+              <view class="section-icon">
+                👥
+              </view>
+              <text class="section-title">
+                玩家阵容
+              </text>
             </view>
             <view class="teams-display">
               <view class="team-card red">
                 <view class="team-card-header">
-                  <view class="team-dot red"></view>
-                  <text class="team-name">红队</text>
+                  <view class="team-dot red" />
+                  <text class="team-name">
+                    红队
+                  </text>
                 </view>
                 <view class="team-player-list">
-                  <view class="player-tag" v-for="name in selectedGame?.redPlayersList" :key="name">
+                  <view
+                    v-for="name in selectedGame?.redPlayersList"
+                    :key="name"
+                    class="player-tag"
+                  >
                     <text>{{ name }}</text>
                   </view>
                 </view>
               </view>
               <view class="team-card blue">
                 <view class="team-card-header">
-                  <view class="team-dot blue"></view>
-                  <text class="team-name">蓝队</text>
+                  <view class="team-dot blue" />
+                  <text class="team-name">
+                    蓝队
+                  </text>
                 </view>
                 <view class="team-player-list">
-                  <view class="player-tag" v-for="name in selectedGame?.bluePlayersList" :key="name">
+                  <view
+                    v-for="name in selectedGame?.bluePlayersList"
+                    :key="name"
+                    class="player-tag"
+                  >
                     <text>{{ name }}</text>
                   </view>
                 </view>
@@ -192,29 +321,48 @@
           
           <view class="detail-section">
             <view class="section-header">
-              <view class="section-icon">📊</view>
-              <text class="section-title">对局记录</text>
+              <view class="section-icon">
+                📊
+              </view>
+              <text class="section-title">
+                对局记录
+              </text>
             </view>
             <view class="rounds-list">
-              <view class="round-card" v-for="round in selectedGame?.rounds" :key="round.roundNum">
+              <view
+                v-for="round in selectedGame?.rounds"
+                :key="round.roundNum"
+                class="round-card"
+              >
                 <view class="round-header">
                   <view class="round-num-badge">
                     <text>第{{ round.roundNum }}局</text>
                   </view>
-                  <view class="round-result" :class="round.winningTeam">
+                  <view
+                    class="round-result"
+                    :class="round.winningTeam"
+                  >
                     <text>{{ round.resultText }}</text>
                   </view>
                 </view>
                 <view class="round-info">
-                  <text class="round-label">名次顺序</text>
-                  <text class="round-value">{{ round.rankingText }}</text>
+                  <text class="round-label">
+                    名次顺序
+                  </text>
+                  <text class="round-value">
+                    {{ round.rankingText }}
+                  </text>
                 </view>
                 <view class="level-change">
-                  <text class="level-before">{{ round.redLevelBefore }} : {{ round.blueLevelBefore }}</text>
+                  <text class="level-before">
+                    {{ round.redLevelBefore }} : {{ round.blueLevelBefore }}
+                  </text>
                   <view class="level-arrow">
                     <text>→</text>
                   </view>
-                  <text class="level-after">{{ round.redLevelAfter }} : {{ round.blueLevelAfter }}</text>
+                  <text class="level-after">
+                    {{ round.redLevelAfter }} : {{ round.blueLevelAfter }}
+                  </text>
                 </view>
               </view>
             </view>
@@ -222,9 +370,16 @@
         </scroll-view>
         
         <view class="panel-actions">
-          <button class="delete-btn" @tap="deleteGame">
-            <text class="btn-icon">🗑️</text>
-            <text class="btn-text">删除记录</text>
+          <button
+            class="delete-btn"
+            @tap="deleteGame"
+          >
+            <text class="btn-icon">
+              🗑️
+            </text>
+            <text class="btn-text">
+              删除记录
+            </text>
           </button>
         </view>
       </view>
@@ -233,7 +388,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import Taro from '@tarojs/taro'
 import { storage } from '@/utils/storage'
 

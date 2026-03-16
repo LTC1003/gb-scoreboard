@@ -2,46 +2,88 @@
   <view class="page-container">
     <view class="header-section">
       <view class="logo-wrapper">
-        <text class="logo-icon">🃏</text>
+        <text class="logo-icon">
+          🃏
+        </text>
         <view class="logo-content">
-          <text class="logo-title">掼蛋积分器</text>
-          <text class="logo-subtitle">简单 · 专业 · 好用</text>
+          <text class="logo-title">
+            掼蛋积分器
+          </text>
+          <text class="logo-subtitle">
+            简单 · 专业 · 好用
+          </text>
         </view>
       </view>
     </view>
 
-    <nut-cell-group title="选择游戏模式" class="mode-section">
-      <nut-grid :column-num="1" :border="false">
+    <nut-cell-group
+      title="选择游戏模式"
+      class="mode-section"
+    >
+      <nut-grid
+        :column-num="1"
+        :border="false"
+      >
         <nut-grid-item 
           v-for="mode in gameModes" 
           :key="mode.value"
           @click="selectMode(mode.value)"
         >
-          <view class="mode-card" :class="{ active: currentMode === mode.value }">
+          <view
+            class="mode-card"
+            :class="{ active: currentMode === mode.value }"
+          >
             <view class="mode-left">
-              <text class="mode-icon">{{ mode.icon }}</text>
+              <text class="mode-icon">
+                {{ mode.icon }}
+              </text>
               <view class="mode-info">
-                <text class="mode-name">{{ mode.name }}</text>
-                <text class="mode-desc">{{ mode.desc }}</text>
+                <text class="mode-name">
+                  {{ mode.name }}
+                </text>
+                <text class="mode-desc">
+                  {{ mode.desc }}
+                </text>
               </view>
             </view>
-            <text v-if="currentMode === mode.value" class="mode-check">✓</text>
+            <text
+              v-if="currentMode === mode.value"
+              class="mode-check"
+            >
+              ✓
+            </text>
           </view>
         </nut-grid-item>
       </nut-grid>
     </nut-cell-group>
 
-    <view class="continue-section" v-if="hasCurrentGame">
+    <view
+      v-if="hasCurrentGame"
+      class="continue-section"
+    >
       <nut-cell-group title="继续游戏">
-        <nut-cell :title="gameModeText" :sub-title="currentGameTime" is-link @click="continueGame">
+        <nut-cell
+          :title="gameModeText"
+          :sub-title="currentGameTime"
+          is-link
+          @click="continueGame"
+        >
           <template #icon>
-            <text class="cell-icon">⚡</text>
+            <text class="cell-icon">
+              ⚡
+            </text>
           </template>
           <template #link>
             <view class="score-preview">
-              <text class="score red">{{ currentGame?.redLevel }}</text>
-              <text class="score-divider">:</text>
-              <text class="score blue">{{ currentGame?.blueLevel }}</text>
+              <text class="score red">
+                {{ currentGame?.redLevel }}
+              </text>
+              <text class="score-divider">
+                :
+              </text>
+              <text class="score blue">
+                {{ currentGame?.blueLevel }}
+              </text>
             </view>
           </template>
         </nut-cell>
@@ -49,17 +91,34 @@
     </view>
 
     <view class="action-section">
-      <nut-button type="primary" block size="large" @click="startNewGame">
-        <text class="btn-icon">🚀</text>
+      <nut-button
+        type="primary"
+        block
+        size="large"
+        @click="startNewGame"
+      >
+        <text class="btn-icon">
+          🚀
+        </text>
         <text>开始新游戏</text>
       </nut-button>
-      <nut-button plain block size="large" @click="goToHistory">
-        <text class="btn-icon">📊</text>
+      <nut-button
+        plain
+        block
+        size="large"
+        @click="goToHistory"
+      >
+        <text class="btn-icon">
+          📊
+        </text>
         <text>查看历史记录</text>
       </nut-button>
     </view>
 
-    <nut-cell-group title="升级规则" class="rules-section">
+    <nut-cell-group
+      title="升级规则"
+      class="rules-section"
+    >
       <nut-cell 
         v-for="rule in upgradeRules" 
         :key="rule.type"
@@ -67,16 +126,25 @@
         :sub-title="rule.subtitle"
       >
         <template #icon>
-          <nut-tag :type="rule.tagType" plain>{{ rule.badge }}</nut-tag>
+          <nut-tag
+            :type="rule.tagType"
+            plain
+          >
+            {{ rule.badge }}
+          </nut-tag>
         </template>
         <template #link>
-          <text class="rule-value">{{ rule.value }}</text>
+          <text class="rule-value">
+            {{ rule.value }}
+          </text>
         </template>
       </nut-cell>
     </nut-cell-group>
 
     <view class="footer-section">
-      <text class="footer-text">掼蛋积分器 v1.0.0</text>
+      <text class="footer-text">
+        掼蛋积分器 v1.0.0
+      </text>
     </view>
   </view>
 </template>

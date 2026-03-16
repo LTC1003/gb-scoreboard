@@ -1,30 +1,52 @@
 <template>
   <view class="score-board">
     <view class="team-score team-red">
-      <view class="team-name">红队</view>
+      <view class="team-name">
+        红队
+      </view>
       <view class="level-display">
-        <text class="level-number">{{ redLevel }}</text>
-        <text class="level-label">级</text>
+        <text class="level-number">
+          {{ redLevel }}
+        </text>
+        <text class="level-label">
+          级
+        </text>
       </view>
       <view class="team-players">
-        <text class="player-tag" v-for="player in redPlayers" :key="player.id">
+        <text
+          v-for="player in redPlayers"
+          :key="player.id"
+          class="player-tag"
+        >
           {{ player.name || `玩家${player.id}` }}
         </text>
       </view>
     </view>
     
     <view class="score-divider">
-      <text class="vs-text">VS</text>
+      <text class="vs-text">
+        VS
+      </text>
     </view>
     
     <view class="team-score team-blue">
-      <view class="team-name">蓝队</view>
+      <view class="team-name">
+        蓝队
+      </view>
       <view class="level-display">
-        <text class="level-number">{{ blueLevel }}</text>
-        <text class="level-label">级</text>
+        <text class="level-number">
+          {{ blueLevel }}
+        </text>
+        <text class="level-label">
+          级
+        </text>
       </view>
       <view class="team-players">
-        <text class="player-tag" v-for="player in bluePlayers" :key="player.id">
+        <text
+          v-for="player in bluePlayers"
+          :key="player.id"
+          class="player-tag"
+        >
           {{ player.name || `玩家${player.id}` }}
         </text>
       </view>

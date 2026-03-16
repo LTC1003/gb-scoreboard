@@ -1,13 +1,16 @@
-const path = require('path')
+import path from 'path'
+import devConfig from './dev'
+import prodConfig from './prod'
 
 const config = {
   projectName: 'guandan-scorer',
   date: '2024-1-1',
-  designWidth: 750,
+  designWidth: 375,
   deviceRatio: {
     640: 2.34 / 2,
     750: 1,
-    828: 1.81 / 2
+    828: 1.81 / 2,
+    375: 2 / 1
   },
   sourceRoot: 'src',
   outputRoot: 'dist',
@@ -37,7 +40,10 @@ const config = {
     postcss: {
       pxtransform: {
         enable: true,
-        config: {}
+        config: {
+          designWidth: 375,
+          platform: 'weapp'
+        }
       },
       cssModules: {
         enable: false,
@@ -46,6 +52,9 @@ const config = {
           generateScopedName: '[name]__[local]___[hash:base64:5]'
         }
       }
+    },
+    sass: {
+      additionalData: '@import "@/styles/variables.scss";'
     },
     miniCssExtractPluginOption: {
       ignoreOrder: true
@@ -66,13 +75,16 @@ const config = {
           generateScopedName: '[name]__[local]___[hash:base64:5]'
         }
       }
+    },
+    sass: {
+      additionalData: '@import "@/styles/variables.scss";'
     }
   }
 }
 
-module.exports = function (merge) {
+module.exports = function (merge: any) {
   if (process.env.NODE_ENV === 'development') {
-    return merge({}, config, require('./dev'))
+    return merge({}, config, devConfig)
   }
-  return merge({}, config, require('./prod'))
+  return merge({}, config, prodConfig)
 }
